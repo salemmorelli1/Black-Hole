@@ -159,6 +159,17 @@ proto.translate=function(x,y,...args){
         tap(1)
         self.assertEqual(loc("#runState").text_content(), "Simulation running")
 
+        # A held control must advance again after the initial step.
+        sample("pro.buttons[7].pressed=true")
+        first_step = float(loc("#timeSlider").input_value())
+        page.wait_for_function(
+            "value => Number(document.querySelector('#timeSlider').value) > value",
+            arg=first_step,
+            timeout=3500,
+        )
+        sample("pro.buttons[7].pressed=false")
+        self.assertGreater(float(loc("#timeSlider").input_value()), first_step)
+        tap(1)
         tap(8)
         self.assertTrue(loc("#padPanel").is_visible())
         self.assertEqual(loc("#playButton").get_attribute("aria-label"), "Play evaporation")
