@@ -13,6 +13,29 @@ It also freezes pipeline inputs and checks fresh run evidence. See the
 [October 12 audit](docs/STOPPED_EXPERIMENT_AUDIT_2026-10-12.md) for the findings,
 reproduction oracles, and statistical interpretation limits.
 
+## Nintendo Switch Pro
+
+[Open the interactive lab](https://salemmorelli1.github.io/Black-Hole/) in a browser. Connect a controller over Bluetooth or a USB data cable, focus the tab, then press and release a button. Press **+** to bring the lab into view. Use **−** or the controller icon to open settings.
+
+| Switch Pro | Browser lab |
+| --- | --- |
+| D-pad up / down | Select a parameter |
+| D-pad left / right | Adjust the selected parameter by one step |
+| Press left stick | Scroll to the selected parameter |
+| A / B | Play or pause evaporation / center the horizon |
+| X / Y | Cycle combined, packet and flux views / emit one packet |
+| Left stick | Move the black hole |
+| Right stick | Scrub time horizontally or scroll the page vertically |
+| L / R | Previous or next time preset |
+| ZL / ZR | Move back or forward by 1% of the timeline. Hold to repeat. |
+| Press right stick | Reset the simulation and clear injected packets |
+
+The six sliders reuse the same experiment controls as the mouse. A change returns the timeline to the start and clears injected packets.
+
+If A and B are reversed, change **Button layout**. For raw input, verify the live indicators and remap individual bindings. Rest both sticks before selecting **Center sticks**. Increase **Dead zone** if drift remains. Preferences are local to this browser and lab. Opening settings, disconnecting or hiding the tab pauses controller playback.
+
+The [browser checks](tests/test_site.py) use simulated gamepad inputs to check the rendered horizon, playback, parameter changes and reconnects. See [Tests](#tests) for the Edge command.
+
 ## Research question
 
 The primary estimand is the integrated information residual
